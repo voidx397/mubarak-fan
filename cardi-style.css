@@ -1,0 +1,333 @@
+/* Cyber-Glam Neon Variables Matrix */
+:root {
+    --obsidian-black: #0a0a0c;   /* Ultra dark glossy background surface */
+    --card-slate: #131318;       /* Deep obsidian surface console panel */
+    --neon-pink: #ff007f;        /* Shocking pink accent illumination */
+    --neon-purple: #9d00ff;      /* Electric purple line accent frame */
+    --bright-white: #ffffff;
+    --dim-ghost: #78788c;        /* Secondary typography helper label grey */
+}
+
+body {
+    background-color: var(--obsidian-black);
+    color: var(--bright-white);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.dashboard-wrapper {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+/* TOP STATUS CONSOLE BAR */
+.glam-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #22222d;
+    padding: 15px 25px;
+    background-color: var(--card-slate);
+    border-radius: 8px;
+    margin-bottom: 30px;
+}
+
+.status-pill {
+    background: rgba(255, 0, 127, 0.1);
+    color: var(--neon-pink);
+    border: 1px solid var(--neon-pink);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-family: monospace;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.pulse-dot {
+    width: 8px;
+    height: 8px;
+    background-color: var(--neon-pink);
+    border-radius: 50%;
+    animation: blinker 1.5s linear infinite;
+}
+
+@keyframes blinker {
+    50% { opacity: 0; }
+}
+
+.system-title {
+    font-family: monospace;
+    font-size: 0.85rem;
+    color: var(--neon-purple);
+    letter-spacing: 2px;
+    font-weight: bold;
+}
+
+/* THREE-COLUMN CONSOLE GRID MATRIX CONFIGURATION */
+.dashboard-matrix {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr 1.2fr;
+    gap: 25px;
+}
+
+/* Drop into clean vertical stacks effortlessly if screen real estate scales down */
+@media (max-width: 1150px) {
+    .dashboard-matrix {
+        grid-template-columns: 1fr;
+    }
+}
+
+.matrix-card {
+    background-color: var(--card-slate);
+    border: 1px solid #22222d;
+    padding: 35px;
+    border-radius: 16px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    display: flex;
+    flex-direction: column;
+}
+
+.glam-tag {
+    font-family: monospace;
+    font-size: 0.75rem;
+    color: var(--neon-purple);
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+/* GLOWING HEADER TEXT FONTS */
+.neon-text-pink {
+    font-size: 3.5rem;
+    font-weight: 900;
+    line-height: 1;
+    margin: 0 0 25px 0;
+    letter-spacing: -2px;
+    color: var(--bright-white);
+    text-shadow: 0 0 10px rgba(255, 0, 127, 0.2);
+}
+
+.purple-glow {
+    color: var(--neon-purple);
+    text-shadow: 0 0 15px rgba(157, 0, 255, 0.4);
+}
+
+.bio-paragraph {
+    color: #b5b5c3;
+    font-size: 1.05rem;
+    line-height: 1.6;
+}
+
+/* METRIC PANELS SYSTEM */
+.metric-row {
+    margin-top: auto; /* Push metric panel neatly to base element boundary */
+    padding-top: 20px;
+}
+
+.metric-box {
+    background: linear-gradient(135deg, #181822, #1b1124);
+    border-left: 4px solid var(--neon-pink);
+    padding: 20px;
+    border-radius: 0 12px 12px 0;
+}
+
+.metric-box .num {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--neon-pink);
+    display: block;
+    line-height: 1;
+    margin-bottom: 6px;
+    font-family: monospace;
+}
+
+.metric-box p {
+    margin: 0;
+    color: var(--bright-white);
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+/* NEW MEDIA FRAME BOX ARCHITECTURE */
+.visual-card {
+    justify-content: center;
+}
+
+.neon-image-frame {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 380px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(157, 0, 255, 0.2);
+    box-shadow: 0 0 25px rgba(157, 0, 255, 0.05);
+}
+
+.glam-photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: saturate(0.85) contrast(1.05);
+    transition: all 0.4s ease-in-out;
+}
+
+/* Industrial Tech Framing Overlay Accents */
+.corner-bracket {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    border: 2px solid var(--neon-pink);
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+.top-left { top: 15px; left: 15px; border-right: none; border-bottom: none; }
+.bottom-right { bottom: 15px; right: 15px; border-left: none; border-top: none; }
+
+/* PHOTO MOUNT HOVER FX DYNAMICS */
+.neon-image-frame:hover .glam-photo {
+    transform: scale(1.03);
+    filter: saturate(1.1) contrast(1.1);
+}
+
+.neon-image-frame:hover {
+    border-color: var(--neon-pink);
+    box-shadow: 0 0 30px rgba(255, 0, 127, 0.2);
+}
+
+.neon-image-frame:hover .corner-bracket {
+    width: 25px;
+    height: 25px;
+    color: var(--bright-white);
+}
+
+/* RIGHT HAND CONSOLE TRACK INTERFACES */
+h2 {
+    font-size: 1.6rem;
+    margin: 0 0 8px 0;
+}
+
+.sub-instructions {
+    color: var(--dim-ghost);
+    font-size: 0.85rem;
+    margin-bottom: 25px;
+}
+
+.soundboard-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.soundboard-item {
+    background-color: #1a1a22;
+    border: 1px solid #29293a;
+    padding: 18px 20px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.track-meta {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.track-num {
+    font-family: monospace;
+    font-size: 1.1rem;
+    color: var(--neon-pink);
+    font-weight: bold;
+}
+
+.track-details h4 {
+    margin: 0 0 4px 0;
+    font-size: 1.05rem;
+}
+
+.track-details p {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--dim-ghost);
+}
+
+/* AUDIO EQUALIZER HOVER GRAPHICS GENERATOR RULES */
+.equalizer-bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    width: 20px;
+    height: 22px;
+}
+
+.eq-bar {
+    width: 4px;
+    height: 4px;
+    background-color: var(--dim-ghost);
+    border-radius: 2px;
+    transition: all 0.3s ease;
+}
+
+/* Interactive hover sound wave activations */
+.soundboard-item:hover {
+    transform: scale(1.02);
+    background-color: #201429;
+    border-color: var(--neon-pink);
+    box-shadow: 0 0 20px rgba(255, 0, 127, 0.15);
+}
+
+.soundboard-item:hover .track-details h4 { color: var(--neon-pink); }
+.soundboard-item:hover .eq-bar {
+    background-color: var(--neon-pink);
+    animation: bounceBar 0.6s ease infinite alternate;
+}
+
+.soundboard-item:hover .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+.soundboard-item:hover .eq-bar:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes bounceBar {
+    0% { height: 4px; }
+    100% { height: 22px; }
+}
+
+/* BADGE LABELS DESIGN STRIP */
+.mini-metrics {
+    display: flex;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 25px;
+}
+
+.mini-pill {
+    background-color: #171721;
+    border: 1px solid #29293a;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-family: monospace;
+    font-weight: bold;
+    color: #d1d1e0;
+}
+
+.dashboard-footer {
+    text-align: center;
+    margin-top: 50px;
+    border-top: 1px solid #22222d;
+    padding-top: 25px;
+    font-family: monospace;
+    font-size: 0.75rem;
+    color: #444455;
+    letter-spacing: 1.5px;
+}
